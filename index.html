@@ -29,6 +29,7 @@ section>ul,section>ol{padding-left:1.3em;margin-bottom:14px}li{margin-bottom:6px
 figure{margin:0}figcaption{color:var(--ink3);font-size:.86rem;text-align:center;margin-top:4px}
 .diagram{max-width:760px;margin:10px auto 6px}.diagram svg{width:100%;height:auto;display:block}
 .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:14px 0 4px;color:var(--ink2);font-size:.93rem;padding:0;list-style:none}
+.legend.boxed{margin:0 0 18px;padding:10px 16px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
 .legend li{display:flex;align-items:center;gap:8px;margin:0}.legend svg{flex:none;width:auto;height:auto}
 .flight{margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
 .flight-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
@@ -115,7 +116,9 @@ footer{color:var(--ink3);font-size:.88rem;text-align:center;padding-top:26px;pad
   <h2>Flight experiments</h2>
   <p>A Crazyflie&nbsp;2.1 Brushless flies a 0.5&nbsp;m square at 0.1&nbsp;m/s and 0.5&nbsp;m height. The flights are indoors, so the Lighthouse positioning system stands in for GPS; a dropout is created by withholding its measurements from the onboard estimator for 2&nbsp;s on the second side of the square. The raw Lighthouse position is still recorded and gives the true path shown here. The predictor and the policy run on a ground computer and send the shifted setpoint to the vehicle by radio.</p>
   <p>Each panel below shows one flight: the overhead video, the measured path and the distance from the moving reference, all synchronised. Press Play, or drag the slider.</p>
-  <ul class="legend">
+  
+    <article class="flight" id="flight0">
+  <ul class="legend boxed">
     <li><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" class="nom"/></svg>GPS available</li>
     <li><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" class="drop"/></svg>GPS dropout</li>
     <li><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" class="ref"/></svg>Reference route</li>
@@ -123,8 +126,6 @@ footer{color:var(--ink3);font-size:.88rem;text-align:center;padding-top:26px;pad
     <li><svg width="16" height="16" viewBox="-8 -8 16 16"><circle class="veh" r="6"/></svg>Vehicle</li>
     <li><svg width="16" height="16" viewBox="-8 -8 16 16"><circle class="endm" r="5.5"/></svg>Vehicle when GPS returns</li>
   </ul>
-  
-    <article class="flight" id="flight0">
       <header class="flight-head">
         <h3>EKF/PID (no compensation)</h3>
         <span class="chip" id="chip0">GPS available</span>
