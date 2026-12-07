@@ -35,6 +35,11 @@ figure{margin:0}figcaption{color:var(--ink3);font-size:.86rem;text-align:center;
 .flight-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .chip{font-size:.82rem;font-weight:600;letter-spacing:.02em;padding:3px 10px;border-radius:4px;background:var(--soft);color:var(--ink2);border:1px solid var(--line)}
 .chip.off{background:var(--dropout);border-color:var(--dropout);color:#fff}
+.gps{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;letter-spacing:.02em}
+.gps-l{color:var(--ink2);margin-right:2px}
+.gbox{padding:3px 10px;border-radius:4px;background:var(--soft);color:var(--ink3);border:1px solid var(--line)}
+.gps:not(.off) .gbox.ok{background:#1b8a4b;border-color:#1b8a4b;color:#fff}
+.gps.off .gbox.bad{background:var(--dropout);border-color:var(--dropout);color:#fff}
 .player{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:10px 0 12px}
 .player button{font:600 .95rem "Source Sans 3","Segoe UI",sans-serif;min-width:84px;padding:7px 16px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:#fff;cursor:pointer}
 .player button:hover{background:#000}.player input{flex:1 1 220px;min-width:0;accent-color:var(--nominal)}
@@ -128,7 +133,7 @@ footer{color:var(--ink3);font-size:.88rem;text-align:center;padding-top:26px;pad
   </ul>
       <header class="flight-head">
         <h3>EKF/PID (baseline)</h3>
-        <span class="chip" id="chip0">GPS available</span>
+        <span class="gps" id="chip0"><span class="gps-l">GPS</span><span class="gbox ok">Available</span><span class="gbox bad">Dropout</span></span>
       </header>
       <div class="player">
         <button type="button" id="play0">Play</button>
@@ -148,7 +153,7 @@ footer{color:var(--ink3);font-size:.88rem;text-align:center;padding-top:26px;pad
     <article class="flight" id="flight1">
       <header class="flight-head">
         <h3>LSTM-only (baseline)</h3>
-        <span class="chip" id="chip1">GPS available</span>
+        <span class="gps" id="chip1"><span class="gps-l">GPS</span><span class="gbox ok">Available</span><span class="gbox bad">Dropout</span></span>
       </header>
       <div class="player">
         <button type="button" id="play1">Play</button>
@@ -168,7 +173,7 @@ footer{color:var(--ink3);font-size:.88rem;text-align:center;padding-top:26px;pad
     <article class="flight" id="flight2">
       <header class="flight-head">
         <h3>Proposed RL-PWC</h3>
-        <span class="chip" id="chip2">GPS available</span>
+        <span class="gps" id="chip2"><span class="gps-l">GPS</span><span class="gbox ok">Available</span><span class="gbox bad">Dropout</span></span>
       </header>
       <div class="player">
         <button type="button" id="play2">Play</button>
@@ -287,7 +292,7 @@ function draw(r) {
   r.endMark.setAttribute('cx', tx(f.x[f.i1])); r.endMark.setAttribute('cy', ty(f.y[f.i1])); r.endMark.setAttribute('visibility', t >= T1 ? 'visible' : 'hidden');
   r.cursor.setAttribute('x1', ex(t)); r.cursor.setAttribute('x2', ex(t));
   r.dot.setAttribute('cx', ex(t)); r.dot.setAttribute('cy', ey(e)); r.dot.classList.toggle('off', off);
-  r.chip.textContent = off ? 'GPS dropout' : 'GPS available'; r.chip.classList.toggle('off', off); r.box.classList.toggle('off', off);
+  r.chip.classList.toggle('off', off); r.chip.setAttribute('aria-label', off ? 'GPS dropout' : 'GPS available'); r.box.classList.toggle('off', off);
   r.clock.textContent = 't = ' + Math.max(0, t).toFixed(1) + ' s   tracking error ' + e.toFixed(1) + ' cm';
   r.seek.value = t; r.play.textContent = r.playing ? 'Pause' : 'Play';
   if (!r.playing || !inVideo(r)) park(r);
